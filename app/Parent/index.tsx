@@ -1,20 +1,17 @@
-import { useCallback, useState } from "react"
-import Child from "~/Child"
+import { useCallback, useMemo, useState } from "react"
+import slowFunction from "~/helpers";
+
 export default function Parent(){
-    const [count,setCount] = useState(0)
+    const [number,setNumber] = useState(1)
     const [text,setText] = useState("increment");
-   const increment = useCallback(()=> {
-     setCount((c)=>c+1)
-   },[])
+     
+    const result = useMemo(()=>slowFunction(number),[number])
     return (
         <div>
-            <h2>
-                Count : {count}
-            </h2>
-            <input value={text} onChange={(e)=>setText(e.target.value)}/>
-            <div >
-                <Child onClick={increment} text={text}/>
-            </div>
+           <input value={number} type="number" onChange={(e)=> setNumber(Number(e.target.value))}/>
+           <input value={text} type="string" onChange={((e)=>setText(e.target.value))}/>
+        
+           <div>{result}</div>
         </div>
     )
 }
