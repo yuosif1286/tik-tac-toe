@@ -1,5 +1,5 @@
+import { useTheme } from "~/Context/ThemeContext";
 import type { Route } from "./+types/home";
-import Counter from "app/Counter/index"
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "New React Router App" },
@@ -8,5 +8,11 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return <Counter />;
+  const {theme,ToggleTheme}=useTheme();
+  return (
+    <div>
+       <h1>Current Theme: {theme}</h1>
+       <button onClick={ToggleTheme}>Toggle {theme==='Dark'?'Light':'Dark'}</button>
+    </div>
+  );
 }
