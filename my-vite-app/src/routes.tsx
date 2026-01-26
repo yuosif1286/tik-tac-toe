@@ -7,6 +7,7 @@ import DashboardIndex from "./dashboard/index";
 import UsersIndex from "./dashboard/users/index";
 import UserDetails from "./dashboard/users/[id]";
 import Settings from "./dashboard/settings";
+import TestQuery from "./pages/PostPage";
 
 export const routes: RouteObject[] = [
   { path: "/", element: <App /> },
@@ -26,4 +27,8 @@ export const routes: RouteObject[] = [
       { path: "settings", element: <Settings /> },
     ],
   },
+  {
+  path: "/test-query",
+  element: <TestQuery />
+}
 ];
